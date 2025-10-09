@@ -1,0 +1,41 @@
+This file contains the results of hyperparameter optimization performed using Optuna for various models (CNN_DNN_1ear, 
+CNN_DNN_2ear, DNN_1ear, DNN_2ear), using only the original data from the CIPIC dataset — without generating additional 
+samples for missing ears (generate_missing=False).
+Each entry records a single trial conducted by Optuna, including the tested hyperparameter values and the corresponding 
+performance metric (loss or score, depending on the setup).
+
+Pour le CNN_DNN_1ear
+Récapitulatif des meilleures valeurs par métrique:
+- mse: 0.0037507342640310526 avec {'learning_rate': 0.0007692677201623875, 'optimizer': 'Adam', 'units_dense1': 32, 'units_dense2': 32, 'units_dense3': 64, 'filters_conv1': 8, 'filters_conv2': 32}
+- mae: 0.02338026650249958 avec {'learning_rate': 0.0004727246412203076, 'optimizer': 'Adam', 'units_dense1': 32, 'units_dense2': 32, 'units_dense3': 48, 'filters_conv1': 8, 'filters_conv2': 24}
+- rmsle: -27.94512939453125 avec {'learning_rate': 0.0012430206176009858, 'optimizer': 'Adam', 'units_dense1': 32, 'units_dense2': 48, 'units_dense3': 64, 'filters_conv1': 32, 'filters_conv2': 16}
+- psnr: 28.216068267822266 avec {'learning_rate': 0.0012220051245775208, 'optimizer': 'Adam', 'units_dense1': 64, 'units_dense2': 32, 'units_dense3': 32, 'filters_conv1': 8, 'filters_conv2': 32}
+- snr: 3.6367604732513428 avec {'learning_rate': 0.0008846587674176357, 'optimizer': 'Adam', 'units_dense1': 32, 'units_dense2': 32, 'units_dense3': 64, 'filters_conv1': 24, 'filters_conv2': 8}
+- loss_combined: -8.41226863861084 avec {'learning_rate': 0.0003788809080713403, 'optimizer': 'RMSprop', 'units_dense1': 64, 'units_dense2': 32, 'units_dense3': 32, 'filters_conv1': 8, 'filters_conv2': 24}
+
+Pour le CNN_DNN_2ear:
+Récapitulatif des meilleures valeurs par métrique:
+- mse: 0.004839959088712931 avec {'learning_rate': 0.0011318820589574362, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 32, 'units_dense3': 48, 'filters_conv1': 32, 'filters_conv2': 16}
+- mae: 0.025318052619695663 avec {'learning_rate': 6.116874355375913e-05, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 16, 'units_dense3': 64, 'filters_conv1': 32, 'filters_conv2': 32}
+- rmsle: -24.06355857849121 avec {'learning_rate': 0.012622270573018563, 'optimizer': 'Adagrad', 'units_dense1': 32, 'units_dense2': 32, 'units_dense3': 64, 'filters_conv1': 24, 'filters_conv2': 24}
+- psnr: 26.696887969970703 avec {'learning_rate': 0.0005488660090684391, 'optimizer': 'Adam', 'units_dense1': 16, 'units_dense2': 16, 'units_dense3': 64, 'filters_conv1': 32, 'filters_conv2': 16}
+- snr: 2.9113073348999023 avec {'learning_rate': 0.0030371911445642406, 'optimizer': 'Adam', 'units_dense1': 32, 'units_dense2': 32, 'units_dense3': 64, 'filters_conv1': 32, 'filters_conv2': 24}
+- loss_combined: -6.84642219543457 avec {'learning_rate': 0.0007806555129432601, 'optimizer': 'RMSprop', 'units_dense1': 48, 'units_dense2': 48, 'units_dense3': 48, 'filters_conv1': 16, 'filters_conv2': 32}
+
+Pour le DNN_1ear:
+Récapitulatif des meilleures valeurs par métrique:
+- mse: 0.004868953488767147 avec {'learning_rate': 0.0008457880284829753, 'optimizer': 'Adam', 'units_dense1': 32, 'units_dense2': 32, 'units_dense3': 48, 'filters_conv1': 24, 'filters_conv2': 24}
+- mae: 0.024670911952853203 avec {'learning_rate': 1.8555295411693552e-05, 'optimizer': 'Adam', 'units_dense1': 64, 'units_dense2': 32, 'units_dense3': 32, 'filters_conv1': 8, 'filters_conv2': 8}
+- rmsle: -25.795740127563477 avec {'learning_rate': 0.0008056220607373497, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 32, 'units_dense3': 64, 'filters_conv1': 32, 'filters_conv2': 32}
+- psnr: 27.171602249145508 avec {'learning_rate': 0.00052371615485905, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 32, 'units_dense3': 48, 'filters_conv1': 32, 'filters_conv2': 24}
+- snr: 1.4408559799194336 avec {'learning_rate': 0.0005905472174900988, 'optimizer': 'Adam', 'units_dense1': 64, 'units_dense2': 16, 'units_dense3': 32, 'filters_conv1': 24, 'filters_conv2': 24}
+- loss_combined: -6.440770626068115 avec {'learning_rate': 1.7164426849352105e-05, 'optimizer': 'RMSprop', 'units_dense1': 64, 'units_dense2': 64, 'units_dense3': 64, 'filters_conv1': 16, 'filters_conv2': 8}
+
+Pour le DNN_2ear:
+Récapitulatif des meilleures valeurs par métrique:
+- mse: 0.004168704617768526 avec {'learning_rate': 0.0013567171968018462, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 48, 'units_dense3': 64, 'filters_conv1': 24, 'filters_conv2': 16}
+- mae: 0.023090673610568047 avec {'learning_rate': 0.0008565623054925866, 'optimizer': 'Adam', 'units_dense1': 16, 'units_dense2': 16, 'units_dense3': 32, 'filters_conv1': 16, 'filters_conv2': 16}
+- rmsle: -24.936792373657227 avec {'learning_rate': 0.0011134833230836995, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 48, 'units_dense3': 64, 'filters_conv1': 24, 'filters_conv2': 8}
+- psnr: 28.135305404663086 avec {'learning_rate': 0.0006509311561296573, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 32, 'units_dense3': 64, 'filters_conv1': 32, 'filters_conv2': 24}
+- snr: 2.629817485809326 avec {'learning_rate': 0.001217819795973474, 'optimizer': 'Adam', 'units_dense1': 48, 'units_dense2': 32, 'units_dense3': 48, 'filters_conv1': 24, 'filters_conv2': 24}
+- loss_combined: -7.299315929412842 avec {'learning_rate': 0.00028529358614766366, 'optimizer': 'RMSprop', 'units_dense1': 64, 'units_dense2': 32, 'units_dense3': 32, 'filters_conv1': 8, 'filters_conv2': 16}
