@@ -49,19 +49,32 @@ class HRTFTester:
         self.setup_radar()
 
     def create_widgets(self):
-        """Create the UI elements."""
         main_frame = ttk.Frame(self.root, padding="10")
-        main_frame.pack(fill=tk.BOTH, expand=True)
+        main_frame.grid(row=0, column=0, sticky="nsew")
 
+        # Configure resizing behavior
+        self.root.rowconfigure(0, weight=1)
+        self.root.columnconfigure(0, weight=1)
+        main_frame.rowconfigure(0, weight=3)   # radar
+        main_frame.rowconfigure(1, weight=0)   # volume
+        main_frame.rowconfigure(2, weight=0)   # buttons
+        main_frame.rowconfigure(3, weight=0)   # status bar
+        main_frame.columnconfigure(0, weight=1)
+
+        # Add widgets in rows
         self._create_radar_frame(main_frame)
         self._create_volume_slider(main_frame)
         self._create_control_buttons(main_frame)
         self._create_status_bar(main_frame)
 
+
     def _create_radar_frame(self, parent):
-        """Create radar display and elevation slider."""
         radar_frame = ttk.Frame(parent)
-        radar_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
+        radar_frame.grid(row=0, column=0, sticky="nsew", pady=(0, 10))
+
+        radar_frame.columnconfigure(0, weight=1)
+        radar_frame.columnconfigure(1, weight=0)
+        radar_frame.rowconfigure(0, weight=1)
 
         self.canvas = tk.Canvas(
             radar_frame,
@@ -69,10 +82,10 @@ class HRTFTester:
             width=self.RADAR_SIZE,
             height=self.RADAR_SIZE
         )
-        self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        self.canvas.grid(row=0, column=0, sticky="nsew")
 
         elevation_frame = ttk.Frame(radar_frame)
-        elevation_frame.pack(side=tk.RIGHT, fill=tk.Y, padx=(10, 0))
+        elevation_frame.grid(row=0, column=1, sticky="ns", padx=(10, 0))
         ttk.Label(elevation_frame, text="Elevation").pack()
         self.elevation_slider = ttk.Scale(
             elevation_frame,
@@ -84,58 +97,46 @@ class HRTFTester:
         )
         self.elevation_slider.pack(expand=True)
 
+
+
     def _create_volume_slider(self, parent):
-        """Create volume slider."""
         volume_frame = ttk.Frame(parent)
-        volume_frame.pack(fill=tk.X, pady=(0, 10))
+        volume_frame.grid(row=1, column=0, sticky="ew", pady=(0, 10))
         ttk.Label(volume_frame, text="Volume").pack()
         self.volume_slider = ttk.Scale(
             volume_frame,
             from_=0,
             to=100,
             orient=tk.HORIZONTAL,
-            variable=self.volume,
-            length=self.RADAR_SIZE
+            variable=self.volume
         )
         self.volume_slider.pack(fill=tk.X, padx=20)
 
-    def _create_control_buttons(self, parent):
-        """Create control buttons."""
-        ctrl_frame = ttk.Frame(parent)
-        ctrl_frame.pack(fill=tk.X, pady=(10, 0))
 
-        self.sofa_btn = ttk.Button(
-            ctrl_frame,
-            text="Load SOFA File",
-            command=self.load_sofa
-        )
+    def _create_control_buttons(self, parent):
+        ctrl_frame = ttk.Frame(parent)
+        ctrl_frame.grid(row=2, column=0, sticky="ew", pady=(10, 0))
+
+        self.sofa_btn = ttk.Button(ctrl_frame, text="Load SOFA File", command=self.load_sofa)
         self.sofa_btn.pack(side=tk.LEFT, padx=5)
 
-        self.record_btn = ttk.Button(
-            ctrl_frame,
-            text="Start Recording",
-            command=self.toggle_recording,
-            state=tk.DISABLED
-        )
+        self.record_btn = ttk.Button(ctrl_frame, text="Start Recording", command=self.toggle_recording, state=tk.DISABLED)
         self.record_btn.pack(side=tk.LEFT, padx=5)
 
-        self.play_btn = ttk.Button(
-            ctrl_frame,
-            text="Play Recording",
-            command=self.play_recording,
-            state=tk.DISABLED
-        )
+        self.play_btn = ttk.Button(ctrl_frame, text="Play Recording", command=self.play_recording, state=tk.DISABLED)
         self.play_btn.pack(side=tk.LEFT, padx=5)
 
+
     def _create_status_bar(self, parent):
-        """Create status bar."""
         self.status_bar = ttk.Label(
             parent,
             textvariable=self.status_var,
             relief=tk.SUNKEN,
             anchor=tk.W
         )
-        self.status_bar.pack(fill=tk.X, pady=(10, 0))
+        # Remplacer pack() par grid()
+        self.status_bar.grid(row=3, column=0, sticky="ew", pady=(10, 0))
+
 
     def setup_radar(self, event=None):
         """Setup the radar display with reference circles and lines."""
